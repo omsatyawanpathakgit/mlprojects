@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyFare | Flight Price Prediction</title>
+  <style>
+    :root {
+      --navy: #17233b;
+      --blue: #2f67f6;
+      --blue-dark: #2450c5;
+      --sky: #edf4ff;
+      --text: #26324a;
+      --muted: #718096;
+      --line: #dde5f1;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background: #f5f7fb;
+    }
+    .topbar {
+      height: 68px;
+      background: var(--white);
+      border-bottom: 1px solid #edf0f5;
+      display: flex;
+      align-items: center;
+    }
+    .nav {
+      width: min(1120px, calc(100% - 40px));
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--navy); font-size: 21px; font-weight: 750; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 10px; background: var(--blue);
+      display: grid; place-items: center; color: white; font-size: 21px;
+      transform: rotate(-12deg);
+    }
+    .nav-title { color: var(--muted); font-size: 14px; }
+    .hero {
+      background:
+        linear-gradient(rgba(23, 35, 59, .58), rgba(23, 35, 59, .72)),
+        url("{{ url_for('static', filename='flight.png') }}") center 58% / cover no-repeat;
+      background-color: #17233b;
+      color: white;
+      height: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      text-align: center;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: clamp(30px, 3vw, 42px); letter-spacing: -.8px; text-shadow: 0 2px 12px rgba(0,0,0,.45); }
+    .hero p { margin: 0; color: #fff; font-size: 16px; text-shadow: 0 2px 8px rgba(0,0,0,.55); }
+    main { width: min(1120px, calc(100% - 40px)); margin: -55px auto 20px; }
+    .card {
+      background: var(--white);
+      border-radius: 14px;
+      box-shadow: 0 16px 45px rgba(31, 45, 76, .16);
+      overflow: hidden;
+    }
+    .card-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 28px; border-bottom: 1px solid #edf0f5;
+    }
+    .card-head h2 { margin: 0; font-size: 19px; color: var(--navy); }
+    .step { color: var(--blue); background: var(--sky); padding: 7px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+    form { padding: 16px 28px 18px; }
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 10px 18px; }
+    .field { grid-column: span 3; }
+    .field.wide { grid-column: span 4; }
+    label { display: block; margin-bottom: 5px; font-size: 12px; font-weight: 700; color: #4b5870; }
+    input, select {
+      width: 100%; height: 40px; border: 1px solid var(--line); border-radius: 8px;
+      background: white; color: var(--text); padding: 0 13px; font: inherit; font-size: 14px;
+      outline: none; transition: border .15s, box-shadow .15s;
+    }
+    input:focus, select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(47,103,246,.12); }
+    .actions { display: flex; align-items: center; justify-content: flex-end; gap: 14px; margin-top: 12px; }
+    button {
+      border: 0; border-radius: 8px; height: 42px; padding: 0 24px;
+      background: var(--blue); color: white; font: inherit; font-weight: 700; cursor: pointer;
+      box-shadow: 0 8px 18px rgba(47,103,246,.25); transition: .15s;
+    }
+    button:hover { background: var(--blue-dark); transform: translateY(-1px); }
+    .reset { background: white; color: #59677d; border: 1px solid var(--line); box-shadow: none; }
+    .reset:hover { background: #f7f9fc; transform: none; }
+    .result {
+      margin: 22px 28px 28px; border-radius: 10px; background: #edf7ef;
+      border: 1px solid #bfdfc6; padding: 18px 22px; display: flex; justify-content: space-between;
+      align-items: center; color: #246331;
+    }
+    .result strong { font-size: 28px; color: #1e7a34; }
+    .result span { font-size: 14px; }
+    @media (max-width: 900px) { .field { grid-column: span 6; } .field.wide { grid-column: span 6; } }
+    @media (max-width: 600px) {
+      .nav { width: calc(100% - 28px); }
+      .nav-title { display: none; }
+      main { width: calc(100% - 24px); margin-top: -70px; }
+      .hero { height: 200px; }
+      .hero { padding: 14px; }
+      .hero p { font-size: 14px; }
+      .card-head { padding: 18px 18px; }
+      form { padding: 20px 18px; }
+      .field, .field.wide { grid-column: span 12; }
+      .actions { flex-direction: column-reverse; }
+      .actions button { width: 100%; }
+      .result { margin: 18px; align-items: flex-start; gap: 8px; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav">
+      <div class="brand"><div class="brand-mark">✈</div>SkyFare</div>
+      <div class="nav-title">Smart flight fare estimates</div>
+      <div class="nav-title">An ML Project by Om Satyawan Pathak</div>
+      
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Plan your journey</h1>
+    <p>Enter trip details to get an instant estimated flight fare.</p>
+  </section>
+
+  <main>
+    <section class="card">
+      <div class="card-head">
+        <h2>Flight details</h2>
+        <span class="step">Price estimator</span>
+      </div>
+
+      <form id="fareForm" method="POST" action="/">
+        <div class="grid">
+          <div class="field">
+            <label for="airline">Airline</label>
+            <select id="airline" name="airline" required>
+              <option value="IndiGo">IndiGo</option>
+              <option value="Air India">Air India</option>
+              <option value="Jet Airways">Jet Airways</option>
+              <option value="SpiceJet">SpiceJet</option>
+              <option value="Vistara">Vistara</option>
+              <option value="Air Asia">Air Asia</option>
+              <option value="GoAir">GoAir</option>
+              <option value="Multiple carriers">Multiple carriers</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="source">Departure city</label>
+            <select id="source" name="source" required>
+              <option>Bangalore</option><option>Chennai</option><option>Delhi</option>
+              <option>Kolkata</option><option>Mumbai</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="destination">Destination city</label>
+            <select id="destination" name="destination" required>
+              <option>Cochin</option><option>Delhi</option><option>Bangalore</option>
+              <option>Hyderabad</option><option>Kolkata</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="journey_date">Journey date</label>
+            <input id="journey_date" type="date" required>
+          </div>
+
+          <div class="field wide">
+            <label for="total_stops">Stops</label>
+            <select id="total_stops" name="total_stops" required>
+              <option value="0">Non-stop</option>
+              <option value="1">1 stop</option>
+              <option value="2">2 stops</option>
+              <option value="3">3 stops</option>
+            </select>
+          </div>
+          <div class="field wide">
+            <label for="additional_info">Additional information</label>
+            <select id="additional_info" name="additional_info" required>
+              <option>No info</option>
+              <option>In-flight meal not included</option>
+              <option>No check-in baggage included</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field wide">
+            <label for="duration_minutes">Duration (minutes)</label>
+            <input id="duration_minutes" name="duration_minutes" type="number" min="1" max="3000" value="145" required>
+          </div>
+
+          <div class="field wide">
+            <label for="dep_time">Departure time</label>
+            <input id="dep_time" type="time" value="09:00" required>
+          </div>
+          <div class="field wide">
+            <label for="arrival_time">Arrival time</label>
+            <input id="arrival_time" type="time" value="11:25" required>
+          </div>
+          <div class="field wide">
+            <label for="route_airports">Route airports</label>
+            <input id="route_airports" name="route_airports" type="number" min="2" max="5" value="2" required>
+          </div>
+        </div>
+
+        <input type="hidden" name="journey_day" id="journey_day">
+        <input type="hidden" name="journey_month" id="journey_month">
+        <input type="hidden" name="journey_weekday" id="journey_weekday">
+        <input type="hidden" name="dep_hour" id="dep_hour">
+        <input type="hidden" name="dep_minute" id="dep_minute">
+        <input type="hidden" name="arrival_hour" id="arrival_hour">
+        <input type="hidden" name="arrival_minute" id="arrival_minute">
+        <input type="hidden" name="is_non_stop" id="is_non_stop">
+        <input type="hidden" name="dep_time_of_day" id="dep_time_of_day">
+
+        <div class="actions">
+          <button type="reset" class="reset">Reset</button>
+          <button type="submit">Predict fare</button>
+
+          <a href="https://ospprofilewebsite.vercel.app/">Visit my portfolio over here</a>
+          <p>An ML Project by Om Satyawan Pathak</p>
+        </div>
+      </form>
+
+      {% if prediction is not none %}
+      <div class="result" role="status">
+        <span>Estimated flight fare</span>
+        <strong>₹{{ "%.2f"|format(prediction[0]) }}</strong>
+      </div>
+      {% endif %}
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById("fareForm");
+    const dateInput = document.getElementById("journey_date");
+    const stopsInput = document.getElementById("total_stops");
+    const routeInput = document.getElementById("route_airports");
+    const depInput = document.getElementById("dep_time");
+    const arrivalInput = document.getElementById("arrival_time");
+    const durationInput = document.getElementById("duration_minutes");
+
+    function localDateString(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    const today = localDateString(new Date());
+    dateInput.min = today;
+    dateInput.value = today;
+
+    function timeParts(value) {
+      const parts = value.split(":").map(Number);
+      return { hour: parts[0] || 0, minute: parts[1] || 0 };
+    }
+
+    function timeOfDay(hour) {
+      if (hour >= 5 && hour < 12) return "Morning";
+      if (hour >= 12 && hour < 17) return "Afternoon";
+      if (hour >= 17 && hour < 21) return "Evening";
+      return "Night";
+    }
+
+    function updateDerived() {
+      const date = new Date(dateInput.value + "T00:00:00");
+      if (!isNaN(date)) {
+        document.getElementById("journey_day").value = date.getDate();
+        document.getElementById("journey_month").value = date.getMonth() + 1;
+        document.getElementById("journey_weekday").value = (date.getDay() + 6) % 7;
+      }
+      const dep = timeParts(depInput.value);
+      const arr = timeParts(arrivalInput.value);
+      document.getElementById("dep_hour").value = dep.hour;
+      document.getElementById("dep_minute").value = dep.minute;
+      document.getElementById("arrival_hour").value = arr.hour;
+      document.getElementById("arrival_minute").value = arr.minute;
+      document.getElementById("dep_time_of_day").value = timeOfDay(dep.hour);
+      document.getElementById("is_non_stop").value = stopsInput.value === "0" ? 1 : 0;
+      routeInput.value = Number(stopsInput.value) + 2;
+
+      let minutes = (arr.hour * 60 + arr.minute) - (dep.hour * 60 + dep.minute);
+      if (minutes < 0) minutes += 1440;
+      if (minutes > 0) durationInput.value = minutes;
+    }
+
+    [dateInput, stopsInput, depInput, arrivalInput].forEach(el => el.addEventListener("change", () => {
+      if (dateInput.value && dateInput.value < dateInput.min) {
+        dateInput.value = dateInput.min;
+      }
+      updateDerived();
+    }));
+    form.addEventListener("submit", updateDerived);
+    form.addEventListener("reset", () => setTimeout(() => {
+      dateInput.value = localDateString(new Date());
+      depInput.value = "09:00";
+      arrivalInput.value = "11:25";
+      durationInput.value = "145";
+      updateDerived();
+    }));
+    updateDerived();
+  </script>
+</body>
+</html>
