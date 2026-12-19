@@ -2,5 +2,6 @@ Flask==3.1.3
 pandas==3.1.2
 joblib==1.6.0
 scikit-learn==1.9.0
-pyarrow
-xgboost
+pyarrow==26.0.1
+xgboost==3.4.1
+gunicorn
