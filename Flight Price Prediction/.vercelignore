@@ -1,8 +1,0 @@
-*.ipynb
-*.pdf
-*.xlsx
-*.csv
-*.zip
-.git
-.gitignore
-__pycache__
