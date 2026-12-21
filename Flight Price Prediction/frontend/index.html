@@ -93,6 +93,31 @@
     button:hover { background: var(--blue-dark); transform: translateY(-1px); }
     .reset { background: white; color: #59677d; border: 1px solid var(--line); box-shadow: none; }
     .reset:hover { background: #f7f9fc; transform: none; }
+    .portfolio-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 20px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #ef4444, #c81e1e);
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 18px rgba(200, 30, 30, .28);
+      transition: transform .15s, box-shadow .15s, background .15s;
+    }
+    .portfolio-button:hover {
+      background: linear-gradient(135deg, #dc2626, #ad1717);
+      color: white;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(200, 30, 30, .34);
+    }
+    .portfolio-button:focus-visible {
+      outline: 3px solid rgba(239, 68, 68, .28);
+      outline-offset: 3px;
+    }
     .result {
       margin: 22px 28px 28px; border-radius: 10px; background: #edf7ef;
       border: 1px solid #bfdfc6; padding: 18px 22px; display: flex; justify-content: space-between;
@@ -113,6 +138,7 @@
       .field, .field.wide { grid-column: span 12; }
       .actions { flex-direction: column-reverse; }
       .actions button { width: 100%; }
+      .actions .portfolio-button { width: 100%; }
       .result { margin: 18px; align-items: flex-start; gap: 8px; flex-direction: column; }
     }
   </style>
@@ -225,7 +251,7 @@
           <button type="reset" class="reset">Reset</button>
           <button type="submit">Predict fare</button>
 
-          <a href="https://ospprofilewebsite.vercel.app/">Visit my portfolio over here</a>
+          <a class="portfolio-button" href="https://ospprofilewebsite.vercel.app/">Visit my portfolio</a>
           <p>An ML Project by Om Satyawan Pathak</p>
         </div>
       </form>
