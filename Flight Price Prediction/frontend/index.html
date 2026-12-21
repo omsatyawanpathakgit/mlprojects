@@ -24,11 +24,12 @@
       background: #0d0d0d;
     }
     .topbar {
-      height: 68px;
+      min-height: 68px;
       background: #111111;
       border-bottom: 1px solid #dc2626;
       display: flex;
       align-items: center;
+      padding: 12px 0;
     }
     .nav {
       width: min(1120px, calc(100% - 40px));
@@ -36,6 +37,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 20px;
     }
     .brand { display: flex; align-items: center; gap: 10px; color: var(--white); font-size: 21px; font-weight: 750; }
     .brand-mark {
@@ -60,7 +62,7 @@
     }
     .hero h1 { margin: 0 0 6px; font-size: clamp(30px, 3vw, 42px); letter-spacing: -.8px; text-shadow: 0 2px 12px rgba(0,0,0,.45); }
     .hero p { margin: 0; color: #fff; font-size: 16px; text-shadow: 0 2px 8px rgba(0,0,0,.55); }
-    main { width: min(1120px, calc(100% - 40px)); margin: -55px auto 20px; }
+    main { width: min(1120px, calc(100% - 40px)); margin: -55px auto 32px; }
     .card {
       background: var(--white);
       border-radius: 14px;
@@ -85,7 +87,8 @@
       outline: none; transition: border .15s, box-shadow .15s;
     }
     input:focus, select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(220,38,38,.14); }
-    .actions { display: flex; align-items: center; justify-content: flex-end; gap: 14px; margin-top: 12px; }
+    .actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 14px; margin-top: 16px; }
+    .actions p { width: 100%; margin: 2px 0 0; color: var(--muted); font-size: 13px; text-align: right; }
     button {
       border: 0; border-radius: 8px; height: 42px; padding: 0 24px;
       background: var(--blue); color: white; font: inherit; font-weight: 700; cursor: pointer;
@@ -126,21 +129,41 @@
     }
     .result strong { font-size: 28px; color: #ef4444; }
     .result span { font-size: 14px; }
-    @media (max-width: 900px) { .field { grid-column: span 6; } .field.wide { grid-column: span 6; } }
+    @media (max-width: 900px) {
+      .nav { flex-wrap: wrap; }
+      .nav-title { text-align: right; }
+      .nav-title:last-child { width: 100%; text-align: right; }
+      main { width: min(1120px, calc(100% - 32px)); }
+      .field, .field.wide { grid-column: span 6; }
+    }
     @media (max-width: 600px) {
-      .nav { width: calc(100% - 28px); }
+      .topbar { padding: 10px 0; }
+      .nav { width: calc(100% - 28px); gap: 8px; }
       .nav-title { display: none; }
-      main { width: calc(100% - 24px); margin-top: -70px; }
-      .hero { height: 200px; }
-      .hero { padding: 14px; }
-      .hero p { font-size: 14px; }
-      .card-head { padding: 18px 18px; }
-      form { padding: 20px 18px; }
-      .field, .field.wide { grid-column: span 12; }
-      .actions { flex-direction: column-reverse; }
-      .actions button { width: 100%; }
-      .actions .portfolio-button { width: 100%; }
+      main { width: calc(100% - 24px); margin-top: -45px; }
+      .hero { height: 190px; padding: 14px 18px 50px; }
+      .hero h1 { font-size: 30px; }
+      .hero p { font-size: 14px; line-height: 1.4; }
+      .card { border-radius: 12px; }
+      .card-head { padding: 14px 18px; }
+      form { padding: 16px 18px 18px; }
+      .grid { grid-template-columns: 1fr; gap: 12px; }
+      .field, .field.wide { grid-column: 1; }
+      input, select { height: 44px; }
+      .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .actions button, .actions .portfolio-button { width: 100%; }
+      .actions .portfolio-button { grid-column: 1 / -1; grid-row: 2; }
+      .actions p { grid-column: 1 / -1; text-align: center; line-height: 1.4; }
       .result { margin: 18px; align-items: flex-start; gap: 8px; flex-direction: column; }
+    }
+    @media (max-width: 380px) {
+      .brand { font-size: 19px; }
+      .card-head { align-items: flex-start; gap: 8px; }
+      .card-head h2 { font-size: 17px; }
+      .step { text-align: center; }
+      .actions { grid-template-columns: 1fr; }
+      .actions .portfolio-button { grid-column: 1; }
+      .actions p { grid-column: 1; }
     }
   </style>
 </head>
