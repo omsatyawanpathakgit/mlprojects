@@ -6,13 +6,13 @@
   <title>SkyFare | Flight Price Prediction</title>
   <style>
     :root {
-      --navy: #17233b;
-      --blue: #2f67f6;
-      --blue-dark: #2450c5;
-      --sky: #edf4ff;
-      --text: #26324a;
-      --muted: #718096;
-      --line: #dde5f1;
+      --navy: #111111;
+      --blue: #dc2626;
+      --blue-dark: #ad1717;
+      --sky: #fff1f1;
+      --text: #1a1a1a;
+      --muted: #a7a7a7;
+      --line: #d9d9d9;
       --white: #fff;
     }
     * { box-sizing: border-box; }
@@ -21,12 +21,12 @@
       min-height: 100vh;
       font-family: "Segoe UI", Arial, sans-serif;
       color: var(--text);
-      background: #f5f7fb;
+      background: #0d0d0d;
     }
     .topbar {
       height: 68px;
-      background: var(--white);
-      border-bottom: 1px solid #edf0f5;
+      background: #111111;
+      border-bottom: 1px solid #dc2626;
       display: flex;
       align-items: center;
     }
@@ -37,7 +37,7 @@
       align-items: center;
       justify-content: space-between;
     }
-    .brand { display: flex; align-items: center; gap: 10px; color: var(--navy); font-size: 21px; font-weight: 750; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--white); font-size: 21px; font-weight: 750; }
     .brand-mark {
       width: 38px; height: 38px; border-radius: 10px; background: var(--blue);
       display: grid; place-items: center; color: white; font-size: 21px;
@@ -46,9 +46,9 @@
     .nav-title { color: var(--muted); font-size: 14px; }
     .hero {
       background:
-        linear-gradient(rgba(23, 35, 59, .58), rgba(23, 35, 59, .72)),
+        linear-gradient(rgba(10, 10, 10, .72), rgba(120, 10, 10, .68)),
         url("{{ url_for('static', filename='flight.png') }}") center 58% / cover no-repeat;
-      background-color: #17233b;
+      background-color: #111111;
       color: white;
       height: 240px;
       display: flex;
@@ -64,12 +64,13 @@
     .card {
       background: var(--white);
       border-radius: 14px;
-      box-shadow: 0 16px 45px rgba(31, 45, 76, .16);
+      border: 1px solid #2b2b2b;
+      box-shadow: 0 18px 50px rgba(220, 38, 38, .18);
       overflow: hidden;
     }
     .card-head {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 14px 28px; border-bottom: 1px solid #edf0f5;
+      padding: 14px 28px; border-bottom: 1px solid #ededed;
     }
     .card-head h2 { margin: 0; font-size: 19px; color: var(--navy); }
     .step { color: var(--blue); background: var(--sky); padding: 7px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
@@ -77,22 +78,22 @@
     .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 10px 18px; }
     .field { grid-column: span 3; }
     .field.wide { grid-column: span 4; }
-    label { display: block; margin-bottom: 5px; font-size: 12px; font-weight: 700; color: #4b5870; }
+    label { display: block; margin-bottom: 5px; font-size: 12px; font-weight: 700; color: #3d3d3d; }
     input, select {
       width: 100%; height: 40px; border: 1px solid var(--line); border-radius: 8px;
       background: white; color: var(--text); padding: 0 13px; font: inherit; font-size: 14px;
       outline: none; transition: border .15s, box-shadow .15s;
     }
-    input:focus, select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(47,103,246,.12); }
+    input:focus, select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(220,38,38,.14); }
     .actions { display: flex; align-items: center; justify-content: flex-end; gap: 14px; margin-top: 12px; }
     button {
       border: 0; border-radius: 8px; height: 42px; padding: 0 24px;
       background: var(--blue); color: white; font: inherit; font-weight: 700; cursor: pointer;
-      box-shadow: 0 8px 18px rgba(47,103,246,.25); transition: .15s;
+      box-shadow: 0 8px 18px rgba(220,38,38,.28); transition: .15s;
     }
     button:hover { background: var(--blue-dark); transform: translateY(-1px); }
-    .reset { background: white; color: #59677d; border: 1px solid var(--line); box-shadow: none; }
-    .reset:hover { background: #f7f9fc; transform: none; }
+    .reset { background: white; color: #333333; border: 1px solid var(--line); box-shadow: none; }
+    .reset:hover { background: #f2f2f2; transform: none; }
     .portfolio-button {
       display: inline-flex;
       align-items: center;
@@ -119,11 +120,11 @@
       outline-offset: 3px;
     }
     .result {
-      margin: 22px 28px 28px; border-radius: 10px; background: #edf7ef;
-      border: 1px solid #bfdfc6; padding: 18px 22px; display: flex; justify-content: space-between;
-      align-items: center; color: #246331;
+      margin: 22px 28px 28px; border-radius: 10px; background: #111111;
+      border: 1px solid #dc2626; padding: 18px 22px; display: flex; justify-content: space-between;
+      align-items: center; color: #ffffff;
     }
-    .result strong { font-size: 28px; color: #1e7a34; }
+    .result strong { font-size: 28px; color: #ef4444; }
     .result span { font-size: 14px; }
     @media (max-width: 900px) { .field { grid-column: span 6; } .field.wide { grid-column: span 6; } }
     @media (max-width: 600px) {
