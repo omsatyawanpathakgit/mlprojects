@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+Flight_Fare.csv
+Flight_Fare.xlsx
+cleaned_flight_fare.csv
+flights_dataset.zip
+Flight_Price_Prediction.ipynb
+Flight_Price_Prediction.pdf
