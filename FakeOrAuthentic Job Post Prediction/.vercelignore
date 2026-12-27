@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+fake_job_postings.csv
+complete_fakeORreal_jobPostDetectionSystem.ipynb

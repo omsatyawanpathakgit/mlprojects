@@ -416,3 +416,182 @@ Stop the process using port 5000 or start Flask on another port.
 ## Disclaimer
 
 This project is intended for educational and demonstration purposes. Fare estimates are not guaranteed to match real booking prices and should not be treated as a live booking or commercial pricing quote.
+
+# Fake or Authentic Job Post Prediction
+
+This project uses a machine learning pipeline to classify a job posting as a **Genuine Job Posting** or **Fraudulent Job Posting** from its listing details.
+
+The Flask application collects job text, categorical posting information, and listing indicators, sends them to `fake_job_detection_model.pkl`, and renders the prediction in a responsive web interface.
+
+## Features
+
+- Responsive `JobCheck` interface for desktop and mobile screens.
+- Separate sections for job text, posting details, and listing indicators.
+- Genuine/fraudulent/error result states.
+- Flask form handling for text, categorical, and binary fields.
+- Serialized scikit-learn pipeline for prediction.
+- Custom text preprocessing that combines the text fields into `job_text`.
+
+## Project Structure
+
+```text
+FakeOrAuthentic Job Post Prediction/
+├── api/
+│   └── index.py
+├── frontend/
+│   └── index.html
+├── complete_fakeORreal_jobPostDetectionSystem.ipynb
+├── fake_job_detection_model.pkl
+├── fake_job_postings.csv
+├── preprocessing.py
+├── requirements.txt
+└── .vercelignore
+```
+
+### Important Files
+
+- `api/index.py`: Flask application, form handling, model loading, and prediction route.
+- `frontend/index.html`: Responsive JobCheck frontend and Jinja prediction/error states.
+- `preprocessing.py`: Cleaning and feature preparation used by the saved pipeline.
+- `fake_job_detection_model.pkl`: Serialized trained prediction pipeline.
+- `fake_job_postings.csv`: Dataset included with the project.
+- `complete_fakeORreal_jobPostDetectionSystem.ipynb`: Analysis, training, and model-development notebook.
+- `requirements.txt`: Python dependencies.
+
+## Prediction Inputs
+
+### Text fields
+
+| Field | Form name |
+|---|---|
+| Job title | `title` |
+| Company profile | `company_profile` |
+| Job description | `description` |
+| Requirements | `requirements` |
+| Benefits | `benefits` |
+
+### Posting details
+
+| Field | Form name |
+|---|---|
+| Location | `location` |
+| Department | `department` |
+| Salary range | `salary_range` |
+| Employment type | `employment_type` |
+| Required experience | `required_experience` |
+| Required education | `required_education` |
+| Industry | `industry` |
+| Job function | `function` |
+
+### Listing indicators
+
+| Indicator | Form name | Values |
+|---|---|---|
+| Telecommuting | `telecommuting` | 1 when selected; otherwise 0 |
+| Company logo present | `has_company_logo` | 1 when selected; otherwise 0 |
+| Screening questions present | `has_questions` | 1 when selected; otherwise 0 |
+
+The backend builds a pandas `DataFrame` from these fields and passes it to the loaded model pipeline. The pipeline preprocessing combines text fields and handles the categorical and binary features.
+
+## Technology Stack
+
+- Python
+- Flask
+- pandas
+- NumPy
+- scikit-learn
+- Joblib
+- Jupyter Notebook
+- HTML and CSS
+- Jinja templates
+
+## Installation
+
+From the repository, enter the project directory:
+
+```bash
+cd "FakeOrAuthentic Job Post Prediction"
+```
+
+Create and activate a Python environment, then install dependencies:
+
+```bash
+python -m venv .venv
+```
+
+Windows activation:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Linux/macOS activation:
+
+```bash
+source .venv/bin/activate
+```
+
+Install packages:
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+Note: `requirements.txt` currently contains `numpy=2.5.5`, which is not valid pip requirement syntax. It should be corrected to `numpy==2.5.5` before installing from the file.
+
+## Running the Application
+
+From the project directory:
+
+```bash
+python api/index.py
+```
+
+Then open `http://127.0.0.1:5000`.
+
+The application:
+
+- Loads `fake_job_detection_model.pkl` from the project root.
+- Uses `frontend` as its template and static asset directory.
+- Handles the job form at `/`.
+- Displays prediction labels or backend errors in the analysis panel.
+
+### Model/Environment Compatibility
+
+This saved pipeline must be loaded with a compatible scikit-learn and NumPy environment. Loading a joblib/scikit-learn model produced with a different major/minor runtime can fail or produce unreliable behavior.
+
+Use the scikit-learn version recorded in `requirements.txt` (`1.9.0`) when possible and keep the environment used to run the application consistent with the environment used to export the model. If a model cannot be loaded across the available runtimes, retrain/export the pipeline in the target environment rather than assuming that cross-version loading is safe.
+
+The standalone environment shown in this repository's development history uses scikit-learn 1.10.0 and is incompatible with the saved model produced in the 1.9.0 environment.
+
+## How to Use
+
+1. Start the Flask application.
+2. Open `http://127.0.0.1:5000`.
+3. Enter the title, company/profile text, description, requirements, benefits, and posting details.
+4. Select the listing indicators that apply.
+5. Submit the form.
+6. Review the prediction in the **Analysis result** panel.
+
+## Data Processing
+
+`preprocessing.py` copies the submitted `DataFrame`, replaces whitespace-only object values with missing values, HTML-unescapes text, normalizes whitespace, and combines the text fields into `job_text`. The pipeline is designed to receive text, categorical, and numeric/binary features while returning combined text plus the configured categorical and numeric columns.
+
+## Known Limitations
+
+- This is a screening aid, not proof that a posting is genuine or fraudulent.
+- Predictions can inherit bias or representativeness limitations from the training dataset.
+- The project does not appear to include a documented dataset source/license in the visible repository files.
+- Unknown or unusually formatted values may reduce prediction quality.
+- Model loading depends on a compatible serialized pipeline runtime.
+- The application should not be used as the sole basis for applying to a job or sharing money or personal documents.
+- `requirements.txt` needs correction for pip-compatible NumPy syntax.
+
+## Safety Note
+
+Independently verify the employer, job listing, website, contact details, application process, and payment requests. Legitimate employers should not require unexplained upfront payments or sensitive documents based on an unsolicited offer.
+
+## Disclaimer
+
+This project is for educational and demonstration purposes. An automated prediction should not replace employer verification or professional judgment.

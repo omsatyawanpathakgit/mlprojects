@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobCheck | Job Post Authenticity Scanner</title>
+  <style>
+    :root {
+      --ink: #17212b;
+      --muted: #667085;
+      --line: #dfe5ec;
+      --blue: #1f66d1;
+      --blue-dark: #174fa5;
+      --soft-blue: #eef5ff;
+      --green: #18794e;
+      --red: #c9362b;
+      --page: #f4f7fb;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+    }
+
+    .topbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      max-width: 1180px;
+      height: 72px;
+      margin: auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--ink);
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: var(--blue);
+      color: white;
+      font-size: 18px;
+    }
+
+    .nav-label {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #172f56 0%, #1d57a6 58%, #2878d4 100%);
+      color: white;
+    }
+
+    .hero-inner {
+      max-width: 1180px;
+      margin: auto;
+      padding: 46px 24px 52px;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      opacity: 0.78;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(38px, 5vw, 58px);
+      line-height: 0.98;
+      letter-spacing: -1.8px;
+    }
+
+    .hero-copy {
+      max-width: 670px;
+      margin: 18px 0 0;
+      color: #dcecff;
+      line-height: 1.65;
+    }
+
+    main {
+      max-width: 1180px;
+      margin: -24px auto 64px;
+      padding: 0 24px;
+      position: relative;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(31, 53, 78, 0.08);
+    }
+
+    .form-card { padding: 28px; }
+
+    .section + .section {
+      margin-top: 30px;
+      padding-top: 26px;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .section-heading span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field.full { grid-column: 1 / -1; }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    input, textarea {
+      width: 100%;
+      border: 1px solid #cbd3df;
+      border-radius: 8px;
+      background: white;
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+
+    input { height: 43px; padding: 0 12px; }
+    textarea { min-height: 96px; padding: 11px 12px; resize: vertical; line-height: 1.45; }
+
+    input:focus, textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(31, 102, 209, 0.12);
+    }
+
+    .hint {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .toggles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .toggle {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 46px;
+      margin: 0;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .toggle input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--blue);
+    }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    button {
+      height: 44px;
+      border: 0;
+      border-radius: 8px;
+      padding: 0 18px;
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .submit {
+      background: var(--blue);
+      color: white;
+      min-width: 170px;
+    }
+
+    .submit:hover { background: var(--blue-dark); }
+
+    .reset {
+      background: #edf1f5;
+      color: #4a5563;
+    }
+
+    .result-card {
+      padding: 22px;
+      position: sticky;
+      top: 20px;
+    }
+
+    .result-card h2 {
+      margin: 0 0 16px;
+      font-size: 15px;
+    }
+
+    .result {
+      border-radius: 9px;
+      padding: 16px;
+      background: var(--soft-blue);
+      border-left: 4px solid var(--blue);
+    }
+
+    .result.success { background: #edf8f1; border-color: var(--green); }
+    .result.danger { background: #fff1ef; border-color: var(--red); }
+    .result.error { background: #fff7e8; border-color: #cf8500; }
+
+    .result-label {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .result-value {
+      display: block;
+      margin-top: 7px;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .placeholder {
+      color: #7d8796;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .criteria {
+      margin: 18px 0 0;
+      padding: 16px 0 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 860px) {
+      .workspace { grid-template-columns: 1fr; }
+      .result-card { position: static; order: -1; }
+    }
+
+    @media (max-width: 620px) {
+      .nav { height: 62px; }
+      .nav-label { display: none; }
+      .hero-inner { padding-top: 38px; }
+      main { margin-top: -18px; padding: 0 14px; }
+      .form-card { padding: 20px 16px; }
+      .grid, .toggles { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .section-heading { align-items: flex-start; flex-direction: column; gap: 3px; }
+      .actions { flex-direction: column-reverse; }
+      .actions button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav">
+      <div class="brand"><span class="brand-mark">J</span> JobCheck</div>
+      <div class="nav-label">ML-powered posting authenticity analysis</div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Hiring safety tool</p>
+      <h1>Assess a job post before you apply.</h1>
+      <p class="hero-copy">Enter the listing details below for an authenticity prediction. This is a screening aid, not a substitute for your own verification.</p>
+    </div>
+  </section>
+
+  <main>
+    <div class="workspace">
+      <form class="card form-card" method="POST" action="/">
+        <section class="section">
+          <div class="section-heading">
+            <h2>Job description</h2>
+            <span>Paste the listing information</span>
+          </div>
+          <div class="grid">
+            <div class="field full">
+              <label for="title">Job title</label>
+              <input id="title" name="title" required placeholder="e.g. Senior Data Analyst">
+            </div>
+            <div class="field full">
+              <label for="company_profile">Company profile</label>
+              <textarea id="company_profile" name="company_profile" placeholder="Brief company description"></textarea>
+            </div>
+            <div class="field full">
+              <label for="description">Job description</label>
+              <textarea id="description" name="description" required placeholder="Responsibilities, role summary, and work details"></textarea>
+            </div>
+            <div class="field">
+              <label for="requirements">Requirements</label>
+              <textarea id="requirements" name="requirements" placeholder="Skills and qualifications"></textarea>
+            </div>
+            <div class="field">
+              <label for="benefits">Benefits</label>
+              <textarea id="benefits" name="benefits" placeholder="Compensation, perks, and benefits"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-heading">
+            <h2>Posting details</h2>
+            <span>Use the wording shown in the listing</span>
+          </div>
+          <div class="grid">
+            <div class="field">
+              <label for="location">Location</label>
+              <input id="location" name="location" placeholder="City, State or Country">
+            </div>
+            <div class="field">
+              <label for="department">Department</label>
+              <input id="department" name="department" placeholder="e.g. Engineering">
+            </div>
+            <div class="field">
+              <label for="salary_range">Salary range</label>
+              <input id="salary_range" name="salary_range" placeholder="e.g. 80000-100000">
+            </div>
+            <div class="field">
+              <label for="employment_type">Employment type</label>
+              <input id="employment_type" name="employment_type" placeholder="e.g. Full-time">
+            </div>
+            <div class="field">
+              <label for="required_experience">Required experience</label>
+              <input id="required_experience" name="required_experience" placeholder="e.g. Mid-Senior level">
+            </div>
+            <div class="field">
+              <label for="required_education">Required education</label>
+              <input id="required_education" name="required_education" placeholder="e.g. Bachelor's Degree">
+            </div>
+            <div class="field">
+              <label for="industry">Industry</label>
+              <input id="industry" name="industry" placeholder="e.g. Information Technology">
+            </div>
+            <div class="field">
+              <label for="function">Job function</label>
+              <input id="function" name="function" placeholder="e.g. Engineering">
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-heading">
+            <h2>Listing indicators</h2>
+            <span>Select all that apply</span>
+          </div>
+          <div class="toggles">
+            <label class="toggle" for="telecommuting">
+              <input id="telecommuting" type="checkbox" name="telecommuting" value="1">
+              Telecommuting
+            </label>
+            <label class="toggle" for="has_company_logo">
+              <input id="has_company_logo" type="checkbox" name="has_company_logo" value="1">
+              Has company logo
+            </label>
+            <label class="toggle" for="has_questions">
+              <input id="has_questions" type="checkbox" name="has_questions" value="1">
+              Screening questions
+            </label>
+          </div>
+        </section>
+
+        <div class="actions">
+          <button class="reset" type="reset">Clear</button>
+          <button class="submit" type="submit">Analyze job post</button>
+        </div>
+      </form>
+
+      <aside class="card result-card">
+        <h2>Analysis result</h2>
+        {% if prediction %}
+          {% if prediction == "Genuine Job Posting" %}
+            <div class="result success">
+              <span class="result-label">Prediction</span>
+              <span class="result-value">{{ prediction }}</span>
+            </div>
+          {% else %}
+            <div class="result danger">
+              <span class="result-label">Prediction</span>
+              <span class="result-value">{{ prediction }}</span>
+            </div>
+          {% endif %}
+        {% elif error %}
+          <div class="result error">
+            <span class="result-label">Unable to analyze</span>
+            <span class="result-value">{{ error }}</span>
+          </div>
+        {% else %}
+          <div class="placeholder">Submit the listing details to view the model's authenticity prediction.</div>
+        {% endif %}
+        <p class="criteria">Check the employer independently, verify contact and payment details, and never send money or sensitive documents based only on this result.</p>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
